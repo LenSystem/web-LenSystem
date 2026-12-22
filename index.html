@@ -13,7 +13,7 @@
   >
   <meta name="author" content="LenSystem">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0F273D">
+  <meta name="theme-color" content="#0B1F33">
   <link rel="canonical" href="https://lensystem.github.io/web-LenSystem/">
 
   <!-- Open Graph / Twitter Cards -->
@@ -41,11 +41,11 @@
   <link rel="icon" type="image/jpeg" href="logo-lensystem.jpg">
   <link rel="apple-touch-icon" href="logo-lensystem.jpg">
 
-  <!-- Tipografía corporativa (IBM Plex Sans) -->
+  <!-- Tipografía corporativa (Plus Jakarta Sans + IBM Plex Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   >
 
@@ -150,49 +150,23 @@
 <body>
   <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
-  <!-- Barra superior de información de contacto -->
-  <div class="topbar" aria-label="Datos rápidos de contacto">
-    <div class="container topbar-inner">
-      <div class="topbar-item">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 21C16.5 17 19 13.4 19 10A7 7 0 1 0 5 10C5 13.4 7.5 17 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
-          <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"></circle>
-        </svg>
-        <span>San Pedro Sula, Cortés, Honduras</span>
-      </div>
-      <div class="topbar-links">
-        <a href="tel:+50495147692" class="topbar-link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M22 16.92V20A2 2 0 0 1 19.82 22A19.8 19.8 0 0 1 2 4.18A2 2 0 0 1 4 2H7.09A2 2 0 0 1 9.09 3.72C9.24 4.77 9.52 5.79 9.93 6.76A2 2 0 0 1 9.48 8.87L8.18 10.17A16 16 0 0 0 13.83 15.82L15.13 14.52A2 2 0 0 1 17.24 14.07C18.21 14.48 19.23 14.76 20.28 14.91A2 2 0 0 1 22 16.92Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
-          </svg>
-          <span>+504 9514-7692</span>
-        </a>
-        <a href="mailto:leninvalle504@gmail.com" class="topbar-link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"></rect>
-            <path d="M3 7L12 13L21 7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
-          </svg>
-          <span>leninvalle504@gmail.com</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Encabezado principal -->
+  <!-- Encabezado principal limpio (sin datos personales en la cabecera) -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#inicio" class="brand" id="brand-logo" aria-label="LenSystem - Inicio">
-        <img
-          src="logo-lensystem.jpg"
-          alt="Logo LenSystem"
-          class="brand-logo-img"
-          width="44"
-          height="47"
-        >
-        <div class="brand-text">
+        <span class="brand-logo-frame">
+          <img
+            src="logo-lensystem.jpg"
+            alt="Logo LenSystem"
+            class="brand-logo-img"
+            width="36"
+            height="38"
+          >
+        </span>
+        <span class="brand-text">
           <span class="brand-name">LenSystem</span>
           <span class="brand-sub">Soluciones Digitales a la Medida</span>
-        </div>
+        </span>
       </a>
 
       <button
@@ -212,8 +186,8 @@
         <ul class="nav-list">
           <li><a href="#inicio" class="nav-link" id="nav-link-inicio">Inicio</a></li>
           <li><a href="#servicios" class="nav-link" id="nav-link-servicios">Servicios</a></li>
-          <li><a href="#nosotros" class="nav-link" id="nav-link-nosotros">Nosotros</a></li>
-          <li><a href="#contacto" class="nav-link nav-link-cta" id="nav-link-contacto">Cotizar</a></li>
+          <li><a href="#nosotros" class="nav-link" id="nav-link-nosotros">Metodología</a></li>
+          <li><a href="#contacto" class="nav-link nav-link-cta" id="nav-link-contacto">Cotizar proyecto</a></li>
         </ul>
       </nav>
     </div>
@@ -221,74 +195,109 @@
 
   <main id="contenido-principal">
 
-    <!-- Sección principal (Hero) -->
+    <!-- Sección principal (Hero editorial sin imagen grande) -->
     <section id="inicio" class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="hero-kicker">San Pedro Sula, Cortés · Honduras</p>
-          <h1 id="hero-title" class="hero-title">
-            Soluciones digitales y ofimática a la medida de tu negocio.
-          </h1>
-          <p class="hero-description">
-            En <strong>LenSystem</strong> desarrollamos herramientas prácticas para
-            ordenar y acelerar tu trabajo diario: hojas automatizadas en Excel,
-            documentos ejecutivos en Word y PowerPoint, páginas web profesionales
-            y soporte técnico directo.
-          </p>
+      <div class="container">
+        <div class="hero-layout">
+          <div class="hero-content">
+            <p class="hero-kicker">Soluciones digitales a la medida</p>
+            <h1 id="hero-title" class="hero-title">
+              Herramientas digitales y ofimática diseñadas para trabajar con mayor orden y precisión.
+            </h1>
+            <p class="hero-description">
+              En <strong>LenSystem</strong> desarrollamos soluciones prácticas para
+              empresas y profesionales: automatización en Excel, documentos y
+              presentaciones ejecutivas en Word y PowerPoint, desarrollo web
+              moderno y soporte técnico directo.
+            </p>
 
-          <div class="hero-actions">
-            <a href="#contacto" class="btn btn-primary" id="hero-cta-primary">
-              Solicitar cotización
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-            </a>
-            <a
-              href="https://wa.me/50495147692?text=Hola%20LenSystem%2C%20me%20interesa%20cotizar%20un%20servicio."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-secondary"
-              id="hero-cta-whatsapp"
-            >
-              WhatsApp: 9514-7692
-            </a>
+            <div class="hero-actions">
+              <a href="#contacto" class="btn btn-primary" id="hero-cta-primary">
+                Solicitar cotización
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </a>
+              <a
+                href="#servicios"
+                class="btn btn-secondary"
+                id="hero-cta-services"
+              >
+                Explorar servicios
+              </a>
+            </div>
           </div>
 
-          <dl class="hero-highlights">
-            <div>
-              <dt>Atención local y remota</dt>
-              <dd>San Pedro Sula y todo el país</dd>
-            </div>
-            <div>
-              <dt>Trato directo</dt>
-              <dd>Sin intermediarios ni esperas</dd>
-            </div>
-            <div>
-              <dt>Entrega lista para usar</dt>
-              <dd>Archivos editables y soporte</dd>
-            </div>
-          </dl>
+          <!-- Índice ejecutivo de áreas (sin imagen redundante) -->
+          <aside class="hero-index" aria-label="Áreas de especialidad">
+            <p class="hero-index-label">Áreas de especialidad</p>
+            <ul class="hero-index-list">
+              <li>
+                <a href="#servicio-excel" class="hero-index-item" data-target-card="servicio-excel">
+                  <span class="index-num">01</span>
+                  <span class="index-body">
+                    <span class="index-title">Excel y Automatización</span>
+                    <span class="index-desc">Inventarios, reportes y tableros</span>
+                  </span>
+                  <svg class="index-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="#servicio-office" class="hero-index-item" data-target-card="servicio-office">
+                  <span class="index-num">02</span>
+                  <span class="index-body">
+                    <span class="index-title">Word y PowerPoint</span>
+                    <span class="index-desc">Informes y presentaciones ejecutivas</span>
+                  </span>
+                  <svg class="index-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="#servicio-web" class="hero-index-item" data-target-card="servicio-web">
+                  <span class="index-num">03</span>
+                  <span class="index-body">
+                    <span class="index-title">Desarrollo Web</span>
+                    <span class="index-desc">Sitios rápidos, adaptables y con SEO</span>
+                  </span>
+                  <svg class="index-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="#servicio-soporte" class="hero-index-item" data-target-card="servicio-soporte">
+                  <span class="index-num">04</span>
+                  <span class="index-body">
+                    <span class="index-title">Soporte y Asesoría</span>
+                    <span class="index-desc">Configuración y capacitación práctica</span>
+                  </span>
+                  <svg class="index-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </aside>
         </div>
 
-        <figure class="hero-media">
-          <div class="hero-logo-card">
-            <img
-              src="logo-lensystem.jpg"
-              alt="LenSystem - Soluciones Digitales a la Medida. Emblema oficial con Word, Excel, PowerPoint, teclado y ratón."
-              width="954"
-              height="1024"
-              loading="eager"
-              decoding="async"
-            >
+        <dl class="hero-pillars">
+          <div class="pillar-item">
+            <dt>Atención local y remota</dt>
+            <dd>Cobertura en San Pedro Sula y toda Honduras</dd>
           </div>
-          <figcaption class="hero-caption">
-            <span>Ofimática avanzada</span>
-            <span class="caption-sep" aria-hidden="true">&bull;</span>
-            <span>Desarrollo web</span>
-            <span class="caption-sep" aria-hidden="true">&bull;</span>
-            <span>Soporte digital</span>
-          </figcaption>
-        </figure>
+          <div class="pillar-item">
+            <dt>Trato profesional directo</dt>
+            <dd>Comunicación clara, sin intermediarios</dd>
+          </div>
+          <div class="pillar-item">
+            <dt>Entrega lista para operar</dt>
+            <dd>Archivos editables, documentados y con respaldo</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -298,89 +307,141 @@
         <div class="section-header">
           <p class="section-kicker">Servicios</p>
           <h2 id="services-title" class="section-title">
-            Herramientas concretas para trabajar con mayor orden y rapidez
+            Soluciones concretas para optimizar tu operación diaria
           </h2>
           <p class="section-description">
-            Cada solución se adapta al tamaño y necesidad real de tu empresa,
-            oficina o proyecto personal.
+            Cada proyecto se adapta al tamaño, flujo de trabajo y objetivos
+            reales de tu empresa, oficina o emprendimiento.
           </p>
         </div>
 
         <div class="services-grid">
-          <article class="service-card reveal">
-            <div class="service-icon-box service-icon-excel" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"></rect>
-                <path d="M3 9H21M3 14.5H21M9.5 9V20" stroke="currentColor" stroke-width="1.7"></path>
-              </svg>
+          <article class="service-card reveal" id="servicio-excel">
+            <div class="service-card-top">
+              <div class="service-icon-box service-icon-excel" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"></rect>
+                  <path d="M3 9H21M3 14.5H21M9.5 9V20" stroke="currentColor" stroke-width="1.7"></path>
+                </svg>
+              </div>
+              <span class="service-num">01</span>
             </div>
             <h3 class="service-title">Excel y Automatización</h3>
             <p class="service-text">
-              Diseñamos plantillas y sistemas en Microsoft Excel que reducen el
-              trabajo manual y evitan errores en tus controles diarios.
+              Diseñamos plantillas y sistemas en Microsoft Excel que eliminan el
+              trabajo repetitivo y evitan errores en tus controles diarios.
             </p>
             <ul class="service-list">
-              <li>Control de inventarios, ventas y caja</li>
-              <li>Fórmulas avanzadas y tablas dinámicas</li>
-              <li>Reportes automáticos y paneles de resumen</li>
+              <li>Control de inventarios, ventas, cobros y caja</li>
+              <li>Fórmulas avanzadas, validaciones y tablas dinámicas</li>
+              <li>Reportes automáticos y paneles ejecutivos de resumen</li>
             </ul>
+            <button
+              type="button"
+              class="service-cta"
+              data-select-service="Excel y Automatización"
+            >
+              Cotizar este servicio
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
           </article>
 
-          <article class="service-card reveal">
-            <div class="service-icon-box service-icon-office" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M6 3H14L19 8V20A1 1 0 0 1 18 21H6A1 1 0 0 1 5 20V4A1 1 0 0 1 6 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
-                <path d="M14 3V8H19M8.5 13H15.5M8.5 16.5H13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
-              </svg>
+          <article class="service-card reveal" id="servicio-office">
+            <div class="service-card-top">
+              <div class="service-icon-box service-icon-office" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 3H14L19 8V20A1 1 0 0 1 18 21H6A1 1 0 0 1 5 20V4A1 1 0 0 1 6 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                  <path d="M14 3V8H19M8.5 13H15.5M8.5 16.5H13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <span class="service-num">02</span>
             </div>
             <h3 class="service-title">Word y PowerPoint</h3>
             <p class="service-text">
-              Preparamos documentos formales y presentaciones ejecutivas con
-              formato impecable, listos para clientes, socios o juntas directivas.
+              Elaboramos documentos formales y presentaciones ejecutivas con
+              diseño impecable, listos para clientes, socios o juntas directivas.
             </p>
             <ul class="service-list">
-              <li>Propuestas, informes y manuales en Word</li>
-              <li>Presentaciones comerciales en PowerPoint</li>
-              <li>Plantillas corporativas reutilizables</li>
+              <li>Propuestas comerciales, informes y manuales en Word</li>
+              <li>Presentaciones estratégicas y ejecutivas en PowerPoint</li>
+              <li>Plantillas corporativas coherentes y reutilizables</li>
             </ul>
+            <button
+              type="button"
+              class="service-cta"
+              data-select-service="Documentos en Word o PowerPoint"
+            >
+              Cotizar este servicio
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
           </article>
 
-          <article class="service-card reveal">
-            <div class="service-icon-box service-icon-web" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"></rect>
-                <path d="M3 8.5H21M9 13L7 15L9 17M15 13L17 15L15 17M12.8 12L11.2 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+          <article class="service-card reveal" id="servicio-web">
+            <div class="service-card-top">
+              <div class="service-icon-box service-icon-web" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"></rect>
+                  <path d="M3 8.5H21M9 13L7 15L9 17M15 13L17 15L15 17M12.8 12L11.2 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <span class="service-num">03</span>
             </div>
             <h3 class="service-title">Desarrollo Web</h3>
             <p class="service-text">
-              Construimos páginas web rápidas, adaptables a celular y computadora,
-              con código limpio y estructura SEO para que te encuentren en Google.
+              Construimos sitios web rápidos, elegantes y adaptables a móvil y
+              escritorio, con código limpio y base SEO lista para posicionarse.
             </p>
             <ul class="service-list">
-              <li>Sitios corporativos y landing pages</li>
-              <li>Diseño responsive sin anuncios ni marcas</li>
-              <li>Optimización SEO y datos estructurados</li>
+              <li>Sitios corporativos, portafolios y landing pages</li>
+              <li>Diseño responsive sin anuncios ni plantillas rígidas</li>
+              <li>Estructura SEO técnica y datos estructurados Schema.org</li>
             </ul>
+            <button
+              type="button"
+              class="service-cta"
+              data-select-service="Desarrollo de Página Web"
+            >
+              Cotizar este servicio
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
           </article>
 
-          <article class="service-card reveal">
-            <div class="service-icon-box service-icon-support" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M12 3L14.3 5.3L17.5 4.8L18.7 7.8L21.5 9.5L20.5 12.6L21.5 15.7L18.7 17.4L17.5 20.4L14.3 19.9L12 22.2L9.7 19.9L6.5 20.4L5.3 17.4L2.5 15.7L3.5 12.6L2.5 9.5L5.3 7.8L6.5 4.8L9.7 5.3L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
-                <circle cx="12" cy="12.6" r="3" stroke="currentColor" stroke-width="1.7"></circle>
-              </svg>
+          <article class="service-card reveal" id="servicio-soporte">
+            <div class="service-card-top">
+              <div class="service-icon-box service-icon-support" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3L14.3 5.3L17.5 4.8L18.7 7.8L21.5 9.5L20.5 12.6L21.5 15.7L18.7 17.4L17.5 20.4L14.3 19.9L12 22.2L9.7 19.9L6.5 20.4L5.3 17.4L2.5 15.7L3.5 12.6L2.5 9.5L5.3 7.8L6.5 4.8L9.7 5.3L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+                  <circle cx="12" cy="12.6" r="3" stroke="currentColor" stroke-width="1.7"></circle>
+                </svg>
+              </div>
+              <span class="service-num">04</span>
             </div>
             <h3 class="service-title">Soporte y Asesoría</h3>
             <p class="service-text">
               Te acompañamos en la configuración de tus herramientas digitales,
-              mejora de procesos administrativos y resolución de problemas técnicos.
+              mejora de procesos administrativos y resolución de incidentes.
             </p>
             <ul class="service-list">
-              <li>Mantenimiento y ajustes de archivos</li>
-              <li>Organización de flujos de oficina</li>
-              <li>Orientación práctica para tu equipo</li>
+              <li>Mantenimiento, depuración y ajuste de archivos</li>
+              <li>Organización eficiente de flujos de oficina</li>
+              <li>Capacitación práctica y acompañamiento a tu equipo</li>
             </ul>
+            <button
+              type="button"
+              class="service-cta"
+              data-select-service="Soporte y Asesoría Digital"
+            >
+              Cotizar este servicio
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
           </article>
         </div>
       </div>
@@ -389,44 +450,67 @@
     <!-- Sección Nosotros / Metodología de trabajo -->
     <section id="nosotros" class="about-band" aria-labelledby="about-title">
       <div class="container">
-        <div class="about-header">
-          <p class="section-kicker section-kicker-copper">Por qué LenSystem</p>
-          <h2 id="about-title" class="section-title section-title-inverse">
-            Un servicio serio, claro y enfocado en resultados reales
-          </h2>
-          <p class="section-description section-description-inverse">
-            No entregamos archivos genéricos que luego nadie sabe usar. Cada
-            trabajo se explica paso a paso y se entrega listo para operar desde el
-            primer día.
+        <div class="about-top">
+          <div class="about-header">
+            <p class="section-kicker section-kicker-copper">Metodología</p>
+            <h2 id="about-title" class="section-title section-title-inverse">
+              Un proceso claro, riguroso y orientado a resultados
+            </h2>
+          </div>
+          <p class="section-description section-description-inverse about-lead">
+            No entregamos plantillas genéricas que después nadie sabe mantener.
+            Cada solución se diseña con estructura lógica, se explica paso a
+            paso y queda lista para utilizarse desde el primer día.
           </p>
         </div>
 
         <ol class="process-grid">
-          <li class="process-step">
+          <li class="process-step reveal">
             <span class="process-num">01</span>
-            <h3>Escuchamos tu necesidad</h3>
+            <h3>Diagnóstico y alcance</h3>
             <p>
-              Analizamos cómo trabajas hoy, qué tareas te quitan tiempo y qué
-              objetivo necesitas cubrir antes de cotizar.
+              Revisamos cómo operas hoy, qué tareas consumen más tiempo y qué
+              resultado necesitas lograr antes de presentar una cotización clara.
             </p>
           </li>
-          <li class="process-step">
+          <li class="process-step reveal">
             <span class="process-num">02</span>
-            <h3>Construimos a la medida</h3>
+            <h3>Desarrollo a la medida</h3>
             <p>
-              Desarrollamos tu archivo, presentación o página web con estructura
-              ordenada, fácil de editar y sin dependencias innecesarias.
+              Construimos tu herramienta, documento o sitio web con formato
+              ordenado, fácil de actualizar y sin dependencias innecesarias.
             </p>
           </li>
-          <li class="process-step">
+          <li class="process-step reveal">
             <span class="process-num">03</span>
-            <h3>Entregamos con respaldo</h3>
+            <h3>Entrega y respaldo</h3>
             <p>
-              Revisamos contigo cada detalle en computadora o móvil y quedamos
-              disponibles para ajustes o consultas posteriores.
+              Validamos contigo cada detalle en computadora o móvil y
+              permanecemos disponibles para ajustes, mejoras o consultas.
             </p>
           </li>
         </ol>
+
+        <ul class="standards-strip" aria-label="Estándares de calidad">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            Archivos 100% editables
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            Confidencialidad de tu información
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            Acompañamiento posterior a la entrega
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -434,13 +518,14 @@
     <section id="contacto" class="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">
         <div class="contact-info">
-          <p class="section-kicker">Contacto directo</p>
+          <p class="section-kicker">Contacto</p>
           <h2 id="contact-title" class="section-title">
             Solicita información o una cotización sin compromiso
           </h2>
           <p class="section-description">
-            Escríbenos por formulario, correo o WhatsApp. Atendemos proyectos en
-            San Pedro Sula, Cortés y de forma remota en toda Honduras.
+            Cuéntanos sobre tu proyecto a través del formulario o contáctanos
+            por nuestros canales directos. Atendemos en San Pedro Sula, Cortés
+            y de forma remota en toda Honduras.
           </p>
 
           <address class="contact-card">
@@ -450,9 +535,20 @@
                   <path d="M22 16.92V20A2 2 0 0 1 19.82 22A19.8 19.8 0 0 1 2 4.18A2 2 0 0 1 4 2H7.09A2 2 0 0 1 9.09 3.72C9.24 4.77 9.52 5.79 9.93 6.76A2 2 0 0 1 9.48 8.87L8.18 10.17A16 16 0 0 0 13.83 15.82L15.13 14.52A2 2 0 0 1 17.24 14.07C18.21 14.48 19.23 14.76 20.28 14.91A2 2 0 0 1 22 16.92Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
                 </svg>
               </div>
-              <div>
+              <div class="contact-row-body">
                 <span class="contact-label">Teléfono / WhatsApp</span>
-                <a href="tel:+50495147692" class="contact-value" id="contact-phone-link">+504 9514-7692</a>
+                <div class="contact-value-line">
+                  <a href="tel:+50495147692" class="contact-value" id="contact-phone-link">+504 9514-7692</a>
+                  <a
+                    href="https://wa.me/50495147692?text=Hola%20LenSystem%2C%20me%20interesa%20cotizar%20un%20servicio."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-chip inline-chip-wa"
+                    id="contact-whatsapp-chip"
+                  >
+                    Abrir WhatsApp
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -465,13 +561,13 @@
               </div>
               <div class="contact-row-body">
                 <span class="contact-label">Correo electrónico</span>
-                <div class="contact-email-line">
+                <div class="contact-value-line">
                   <a href="mailto:leninvalle504@gmail.com" class="contact-value" id="contact-email-link">
                     leninvalle504@gmail.com
                   </a>
                   <button
                     type="button"
-                    class="copy-btn"
+                    class="inline-chip"
                     id="copy-email-btn"
                     data-copy="leninvalle504@gmail.com"
                     aria-label="Copiar correo electrónico"
@@ -489,7 +585,7 @@
                   <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7"></circle>
                 </svg>
               </div>
-              <div>
+              <div class="contact-row-body">
                 <span class="contact-label">Dirección</span>
                 <p class="contact-value">
                   Av. Principal, casa color blanco, calle 1<br>
@@ -505,7 +601,7 @@
                   <path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
                 </svg>
               </div>
-              <div>
+              <div class="contact-row-body">
                 <span class="contact-label">Horario de atención</span>
                 <p class="contact-value">Lunes a viernes, 9:00 a. m. – 6:00 p. m.</p>
               </div>
@@ -515,8 +611,8 @@
 
         <div class="contact-form-panel">
           <div class="form-panel-head">
-            <h3>Envíanos un mensaje</h3>
-            <p>Completa los campos y prepara tu consulta para enviarla por WhatsApp o correo.</p>
+            <h3>Solicitar cotización</h3>
+            <p>Completa los detalles de tu requerimiento para enviarlo por WhatsApp o correo.</p>
           </div>
 
           <form id="contact-form" class="contact-form" novalidate>
@@ -552,20 +648,36 @@
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="contact-service" class="form-label">Servicio de interés</label>
-              <select id="contact-service" name="service" class="form-input form-select">
-                <option value="Excel y Automatización">Excel y Automatización</option>
-                <option value="Documentos en Word o PowerPoint">Documentos en Word o PowerPoint</option>
-                <option value="Desarrollo de Página Web">Desarrollo de Página Web</option>
-                <option value="Soporte y Asesoría Digital">Soporte y Asesoría Digital</option>
-                <option value="Otro requerimiento">Otro requerimiento</option>
-              </select>
+            <div class="form-row-two">
+              <div class="form-group">
+                <label for="contact-service" class="form-label">Servicio de interés</label>
+                <select id="contact-service" name="service" class="form-input form-select">
+                  <option value="Excel y Automatización">Excel y Automatización</option>
+                  <option value="Documentos en Word o PowerPoint">Documentos en Word o PowerPoint</option>
+                  <option value="Desarrollo de Página Web">Desarrollo de Página Web</option>
+                  <option value="Soporte y Asesoría Digital">Soporte y Asesoría Digital</option>
+                  <option value="Otro requerimiento">Otro requerimiento</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-phone" class="form-label">
+                  Teléfono / WhatsApp <span class="label-optional">(opcional)</span>
+                </label>
+                <input
+                  type="tel"
+                  id="contact-phone"
+                  name="phone"
+                  class="form-input"
+                  placeholder="+504 0000-0000"
+                  autocomplete="tel"
+                >
+              </div>
             </div>
 
             <div class="form-group">
               <div class="label-row">
-                <label for="contact-message" class="form-label">Mensaje</label>
+                <label for="contact-message" class="form-label">Detalle de tu proyecto</label>
                 <span class="char-counter" id="char-counter" aria-live="polite">0 / 1000</span>
               </div>
               <textarea
@@ -574,7 +686,7 @@
                 class="form-input form-textarea"
                 rows="4"
                 maxlength="1000"
-                placeholder="Describe brevemente qué necesitas realizar..."
+                placeholder="Describe brevemente qué necesitas realizar, el volumen de datos o fecha estimada..."
                 required
                 aria-describedby="error-message"
               ></textarea>
@@ -595,13 +707,16 @@
                 <button type="button" class="inline-link-btn" id="open-privacy-from-form">
                   aviso de privacidad
                 </button>
-                para recibir respuesta a mi consulta.
+                para recibir respuesta a mi solicitud.
               </label>
             </div>
             <span class="form-error form-error-checkbox" id="error-privacy" role="alert"></span>
 
             <button type="submit" class="btn btn-primary btn-full" id="contact-submit">
-              <span class="btn-label">Enviar mensaje</span>
+              <span class="btn-label">Preparar y enviar consulta</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
             </button>
 
             <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
@@ -611,39 +726,40 @@
     </section>
   </main>
 
-  <!-- Pie de página -->
+  <!-- Pie de página limpio (sin imagen duplicada; solo el logo pequeño arriba) -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <a href="#inicio" class="footer-logo-link" aria-label="LenSystem - Inicio">
-            <img
-              src="logo-lensystem.jpg"
-              alt="LenSystem"
-              class="footer-logo-img"
-              width="52"
-              height="56"
-            >
-            <div>
-              <span class="footer-brand-name">LenSystem</span>
-              <span class="footer-brand-sub">Soluciones Digitales a la Medida</span>
-            </div>
+          <a href="#inicio" class="footer-brand-link" aria-label="LenSystem - Inicio">
+            <span class="footer-brand-name">LenSystem</span>
+            <span class="footer-brand-sub">Soluciones Digitales a la Medida</span>
           </a>
           <p class="footer-tagline">
-            Servicios prácticos en ofimática avanzada, desarrollo web y soporte
-            digital para empresas y profesionales.
+            Ofimática avanzada, desarrollo web y soporte digital para empresas
+            y profesionales que valoran el orden y la calidad.
           </p>
         </div>
 
-        <nav class="footer-col" aria-label="Enlaces del pie de página">
-          <h3 class="footer-heading">Secciones</h3>
+        <nav class="footer-col" aria-label="Secciones del sitio">
+          <h3 class="footer-heading">Navegación</h3>
           <ul class="footer-links">
             <li><a href="#inicio">Inicio</a></li>
             <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#nosotros">Metodología</a></li>
             <li><a href="#contacto">Contacto</a></li>
           </ul>
         </nav>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Servicios</h3>
+          <ul class="footer-links">
+            <li><a href="#servicio-excel">Excel y Automatización</a></li>
+            <li><a href="#servicio-office">Word y PowerPoint</a></li>
+            <li><a href="#servicio-web">Desarrollo Web</a></li>
+            <li><a href="#servicio-soporte">Soporte y Asesoría</a></li>
+          </ul>
+        </div>
 
         <div class="footer-col">
           <h3 class="footer-heading">Contacto</h3>
@@ -652,17 +768,6 @@
             <li><a href="mailto:leninvalle504@gmail.com">leninvalle504@gmail.com</a></li>
             <li>San Pedro Sula, Cortés, Honduras</li>
           </ul>
-
-          <!--
-            Espacio reservado para redes sociales.
-            Cuando desees agregarlas, descomenta este bloque y coloca tus enlaces reales:
-
-            <div class="footer-social-empty" aria-label="Redes sociales">
-              <a href="https://facebook.com/tu-pagina" target="_blank" rel="noopener noreferrer">Facebook</a>
-              <a href="https://instagram.com/tu-cuenta" target="_blank" rel="noopener noreferrer">Instagram</a>
-              <a href="https://linkedin.com/in/tu-perfil" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </div>
-          -->
         </div>
       </div>
 
@@ -690,14 +795,15 @@
     </div>
     <div class="dialog-body">
       <p>
-        En <strong>LenSystem</strong> tratamos con confidencialidad la información
-        que compartes al solicitar una cotización o servicio.
+        En <strong>LenSystem</strong> tratamos con estricta confidencialidad la
+        información que compartes al solicitar una cotización o servicio.
       </p>
       <h3>Uso de los datos</h3>
       <p>
-        Tu nombre, correo electrónico y mensaje se utilizan exclusivamente para
-        atender tu solicitud, enviarte información del servicio solicitado y dar
-        seguimiento a tu proyecto. No compartimos ni vendemos datos a terceros.
+        Tu nombre, correo electrónico, teléfono y mensaje se utilizan
+        exclusivamente para atender tu solicitud, enviarte información del
+        servicio requerido y dar seguimiento a tu proyecto. No compartimos ni
+        vendemos datos a terceros.
       </p>
       <h3>Consultas o eliminación</h3>
       <p>
@@ -707,7 +813,7 @@
       </p>
     </div>
     <div class="dialog-footer">
-      <button type="button" class="btn btn-primary" id="accept-privacy-dialog">Cerrar</button>
+      <button type="button" class="btn btn-primary" id="accept-privacy-dialog">Entendido</button>
     </div>
   </dialog>
 
