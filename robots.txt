@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lensystem.github.io/web-LenSystem/sitemap.xml
