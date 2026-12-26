@@ -217,12 +217,12 @@
         el("p", {}, `${curso.final.length} preguntas. Se aprueba con ${MINIMO}%.`),
         listo ? enlace("▶ Hacer el examen final", `#${curso.id}/final`) : el("p", { class: "cerrado" }, "Se abre al aprobar todos los capítulos."),
         a.nota != null ? enlace(`Ver certificado (nota ${a.nota}%)`, `#${curso.id}/certificado`, "btn sec") : null),
-      a.ok.length || a.nota != null ? el("div", { class: "fila" }, btn("↺ Reiniciar curso", () => {
+      el("div", { class: "fila" }, btn("↺ Reiniciar curso", () => {
         if (!window.confirm(`¿Reiniciar ${corto(curso)}? Se borran los capítulos aprobados, la nota y el certificado.`)) return;
         delete estado[curso.id];
         guardar();
         pintar();
-      }, "btn sec")) : null
+      }, "btn sec"))
     ];
   }
 
