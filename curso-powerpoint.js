@@ -8,9 +8,9 @@ window.CURSOS.push({
       n: 0, t: "Primera presentación",
       i: "Una presentación es una serie de diapositivas que apoyan lo que vas a explicar.",
       s: [
-        ["La ventana", "A la izquierda están las miniaturas, al centro la diapositiva y abajo las notas."],
-        ["Diapositivas y diseños", "Inicio > Nueva diapositiva. El diseño define dónde van títulos y contenido."],
-        ["Guardar y presentar", "El formato es .pptx. F5 inicia desde el principio y Esc termina."]
+        ["Conoce la ventana", "A la izquierda ves las miniaturas, en el centro la diapositiva que editas y abajo las notas para ti.", ["Abre PowerPoint y elige Presentación en blanco."]],
+        ["Agregar diapositivas", "El diseño indica dónde va el título y dónde el contenido. Elegir uno evita acomodar cuadros a mano.", ["Usa Inicio > Nueva diapositiva.", "Elige Título y contenido.", "Haz clic en el cuadro y escribe."]],
+        ["Guardar y presentar", "El formato es .pptx. Al presentar, la diapositiva ocupa toda la pantalla.", ["Guarda con un nombre claro.", "F5 inicia desde el principio; las flechas avanzan y Esc sale."]]
       ],
       g: [["Diapositiva", "Cada pantalla de la presentación."], ["Diseño", "Distribución de los espacios."], ["Marcador de posición", "Cuadro listo para escribir."]],
       e: ["Presentarte", "Tres diapositivas: quién soy, qué hago y cómo contactarme."],
@@ -23,9 +23,9 @@ window.CURSOS.push({
       n: 0, t: "Texto claro",
       i: "La diapositiva resume; tú explicas. Menos texto se entiende mejor.",
       s: [
-        ["Una idea por diapositiva", "El título debe decir el mensaje principal."],
-        ["Viñetas cortas", "Usa frases breves y evita párrafos largos."],
-        ["Legibilidad", "Letra grande y buen contraste entre texto y fondo."]
+        ["Una idea por diapositiva", "El público no puede leer y escucharte a la vez. Pon una sola idea y que el título la diga.", ["Escribe primero el título como frase.", "Deja debajo solo lo que la apoya."]],
+        ["Texto breve", "La diapositiva es un resumen; los detalles los dices tú y los guardas en las notas.", ["Usa pocas viñetas y frases cortas.", "Pasa las explicaciones largas a las notas."]],
+        ["Que se pueda leer", "Usa letra grande y colores que contrasten: oscuro sobre claro o claro sobre oscuro.", ["Procura no bajar de 24 puntos.", "Revisa la diapositiva desde lejos."]]
       ],
       g: [["Contraste", "Diferencia entre texto y fondo."], ["Jerarquía", "Orden visual de importancia."], ["Notas del orador", "Apuntes que el público no ve."]],
       e: ["Mejor título", "En vez de «Ventas», escribe «Las ventas subieron en marzo»."],
@@ -38,9 +38,9 @@ window.CURSOS.push({
       n: 1, t: "Temas, imágenes y formas",
       i: "Un diseño constante da aspecto profesional.",
       s: [
-        ["Temas", "En Diseño eliges colores y fuentes para toda la presentación."],
-        ["Imágenes", "Usa imágenes propias o con permiso, con buena resolución y sin deformarlas."],
-        ["Formas y alineación", "Organizar > Alinear y Distribuir dejan los objetos ordenados."]
+        ["Temas", "Un tema aplica colores y fuentes a toda la presentación para que se vea ordenada.", ["Abre la ficha Diseño.", "Elige un tema y una variante."]],
+        ["Imágenes", "Usa fotos nítidas, propias o con permiso, que tengan que ver con lo que dices.", ["Usa Insertar > Imágenes.", "Cambia el tamaño desde las esquinas."]],
+        ["Formas y alineación", "Las formas ordenan ideas. Se ven mejor si tienen el mismo tamaño y separación.", ["Dibuja una forma y duplícala con Ctrl+D.", "Selecciona todas.", "Usa Organizar > Alinear."]]
       ],
       g: [["Tema", "Conjunto de colores, fuentes y efectos."], ["Alinear", "Poner objetos en la misma línea."], ["Agrupar", "Unir objetos para moverlos juntos."]],
       e: ["Tres servicios", "Tres formas iguales y distribuidas muestran opciones del mismo nivel."],
@@ -53,9 +53,9 @@ window.CURSOS.push({
       n: 1, t: "Gráficos y SmartArt",
       i: "Un gráfico o un diagrama explica en segundos lo que un párrafo tarda.",
       s: [
-        ["Gráficos", "Insertar > Gráfico. Los datos se editan en una hoja parecida a Excel."],
-        ["SmartArt", "Diagramas listos para procesos, ciclos y jerarquías."],
-        ["Claridad", "Quita adornos y destaca solo el dato importante."]
+        ["Elegir el gráfico", "Columnas para comparar, líneas para ver cambios en el tiempo y circular para partes de un total.", ["Usa Insertar > Gráfico.", "Escribe tus datos en la hoja que se abre."]],
+        ["Que el dato se entienda", "Quita lo que sobra y destaca la cifra importante.", ["Agrega etiquetas de datos.", "Pinta de otro color solo la barra principal."]],
+        ["SmartArt", "Son diagramas listos para mostrar pasos, ciclos o niveles.", ["Usa Insertar > SmartArt.", "Elige Proceso.", "Escribe cada paso."]]
       ],
       g: [["SmartArt", "Diagrama prediseñado."], ["Leyenda", "Explica los colores del gráfico."], ["Etiqueta de datos", "Valor mostrado sobre el gráfico."]],
       e: ["Proceso de trabajo", "Un SmartArt de proceso: Diagnóstico, Desarrollo y Entrega."],
@@ -68,9 +68,9 @@ window.CURSOS.push({
       n: 2, t: "Patrón de diapositivas",
       i: "El patrón permite cambiar el diseño de toda la presentación en un solo lugar.",
       s: [
-        ["Patrón", "Vista > Patrón de diapositivas. Lo que pongas ahí aparece en los diseños asociados."],
-        ["Diseños propios", "Crea diseños con tus marcadores de posición."],
-        ["Plantilla", "Guarda como .potx para reutilizar la identidad."]
+        ["Qué es el patrón", "Es la diapositiva que manda sobre las demás. Lo que cambias ahí se aplica a todos sus diseños.", ["Abre Vista > Patrón de diapositivas.", "Selecciona la primera miniatura, la más grande."]],
+        ["Logo y fuentes", "Coloca una sola vez lo que debe repetirse.", ["Inserta el logo en una esquina.", "Cambia la fuente de títulos.", "Pulsa Cerrar vista Patrón."]],
+        ["Guardar como plantilla", "Así usas el mismo diseño en futuras presentaciones.", ["Usa Guardar como.", "Elige Plantilla de PowerPoint (.potx)."]]
       ],
       g: [["Patrón", "Diapositiva que controla el diseño general."], [".potx", "Plantilla de PowerPoint."], ["Identidad visual", "Colores, logo y fuentes de una marca."]],
       e: ["Logo en todas", "Coloca el logo en el patrón una sola vez."],
@@ -83,9 +83,9 @@ window.CURSOS.push({
       n: 2, t: "Transiciones y animaciones",
       i: "El movimiento debe guiar la atención, no distraer.",
       s: [
-        ["Transiciones", "Efecto al pasar de una diapositiva a otra. Usa uno discreto."],
-        ["Animaciones", "Efecto sobre un objeto. El panel de animación controla orden y tiempo."],
-        ["Transformación", "La transición Transformación mueve suavemente objetos entre dos diapositivas (Microsoft 365 o 2019 en adelante)."]
+        ["Transiciones", "Son el efecto al pasar de una diapositiva a otra. Una sola y discreta es suficiente.", ["Abre Transiciones.", "Elige Desvanecer.", "Pulsa Aplicar a todo."]],
+        ["Animaciones", "Mueven un objeto dentro de la diapositiva. Sirven para mostrar puntos uno por uno.", ["Selecciona el cuadro de texto.", "En Animaciones elige Aparecer.", "Ordena en el Panel de animación."]],
+        ["Transformación", "Mueve suavemente un objeto de una diapositiva a la siguiente. Está en PowerPoint 2019 y Microsoft 365.", ["Duplica la diapositiva.", "Cambia de lugar o tamaño el objeto.", "Aplica la transición Transformación."]]
       ],
       g: [["Transición", "Cambio entre diapositivas."], ["Animación", "Movimiento de un objeto."], ["Desencadenador", "Lo que inicia una animación."]],
       e: ["Revelar por pasos", "Anima las viñetas con Aparecer para explicarlas una por una."],
@@ -98,9 +98,9 @@ window.CURSOS.push({
       n: 3, t: "Presentación interactiva y multimedia",
       i: "Permite saltar a secciones y apóyate en audio o video cuando aporten.",
       s: [
-        ["Hipervínculos y zoom", "Insertar > Vínculo o Zoom para navegar entre secciones."],
-        ["Audio y video", "Insertar > Multimedia. Comprueba que se reproduzcan en el equipo donde presentarás."],
-        ["Grabación", "Grabar permite narrar y exportar como video."]
+        ["Enlaces y zoom", "Permiten saltar a otra parte sin pasar todas las diapositivas.", ["Selecciona un botón.", "Usa Insertar > Vínculo > Lugar de este documento.", "Para un índice visual usa Insertar > Zoom."]],
+        ["Audio y video", "Úsalos solo si ayudan a explicar, y pruébalos antes.", ["Usa Insertar > Video o Audio.", "Prueba en el equipo donde presentarás."]],
+        ["Grabar y exportar", "Puedes narrar tu presentación y convertirla en video.", ["Abre Grabar e inicia.", "Usa Archivo > Exportar > Crear un vídeo."]]
       ],
       g: [["Hipervínculo", "Enlace a otra diapositiva o página."], ["Zoom de resumen", "Índice visual navegable."], ["Narración", "Voz grabada en la presentación."]],
       e: ["Menú", "Una diapositiva con botones lleva a cada servicio y regresa al menú."],
@@ -113,9 +113,9 @@ window.CURSOS.push({
       n: 3, t: "Presentaciones ejecutivas",
       i: "Una presentación para directivos va directo a la decisión.",
       s: [
-        ["Estructura", "Conclusión primero, luego razones y evidencia."],
-        ["Vista del moderador", "Muestra notas, tiempo y siguiente diapositiva solo a ti."],
-        ["Entrega", "Ensaya, revisa la accesibilidad y lleva una copia en PDF."]
+        ["Ordenar el mensaje", "Quien decide tiene poco tiempo: di primero qué propones, luego por qué y al final las pruebas.", ["Diapositiva 1: la decisión que pides.", "Diapositiva 2: dos o tres razones.", "Deja los cálculos en un anexo."]],
+        ["Vista del moderador", "Con dos pantallas, el público ve la diapositiva y tú ves las notas, el reloj y lo que sigue.", ["Conecta el proyector.", "Presenta con Alt+F5."]],
+        ["Ensayar y entregar", "Practicar te dice cuánto tardas y dónde te trabas.", ["Usa Presentación con diapositivas > Ensayar intervalos.", "Guarda una copia en PDF."]]
       ],
       g: [["Resumen ejecutivo", "Lo esencial en una página."], ["Vista del moderador", "Pantalla privada del expositor."], ["Anexo", "Detalle disponible si preguntan."]],
       e: ["Pedir presupuesto", "Abre con cuánto necesitas y qué se logrará; deja los cálculos al anexo."],

@@ -8,9 +8,9 @@ window.CURSOS.push({
       n: 0, t: "Primer documento",
       i: "Word sirve para crear cartas, informes y más. Empezarás por escribir, seleccionar y guardar.",
       s: [
-        ["La ventana", "Arriba está la cinta con fichas como Inicio e Insertar. Al centro está la página y abajo la barra de estado con el número de palabras."],
-        ["Escribir y seleccionar", "Pulsa Enter solo al terminar un párrafo. Doble clic selecciona una palabra y triple clic un párrafo."],
-        ["Guardar", "Usa Archivo > Guardar como. El formato normal es .docx; Exportar permite crear un PDF."]
+        ["Conoce la ventana", "Arriba está la cinta, con fichas como Inicio e Insertar. En el centro está la hoja donde escribes y abajo la barra con el número de páginas y palabras.", ["Abre Word y elige Documento en blanco.", "Recorre las fichas y mira qué botones trae cada una."]],
+        ["Escribir y seleccionar", "Escribe de corrido: Word pasa de línea solo. Pulsa Enter únicamente para empezar un párrafo nuevo. Para cambiar algo, primero hay que seleccionarlo.", ["Doble clic selecciona una palabra.", "Triple clic selecciona el párrafo.", "Ctrl+Z deshace."]],
+        ["Guardar tu trabajo", "Guarda pronto y seguido. El formato .docx permite seguir editando; el PDF sirve para enviar sin que se mueva el diseño.", ["Usa Archivo > Guardar como y ponle un nombre claro.", "Para PDF usa Archivo > Exportar."]]
       ],
       g: [["Cinta", "Barra de fichas y botones."], ["Párrafo", "Texto que termina con Enter."], ["PDF", "Formato que conserva el diseño."]],
       e: ["Nota corta", "Escribe un título, deja que Word ajuste las líneas y pulsa Enter solo para cambiar de párrafo."],
@@ -23,9 +23,9 @@ window.CURSOS.push({
       n: 0, t: "Formato básico",
       i: "Un formato sencillo y constante hace que el texto se lea mejor.",
       s: [
-        ["Fuente", "Elige tipo y tamaño. Para texto de informes, 11 o 12 puntos se leen bien."],
-        ["Énfasis", "Negrita, cursiva y subrayado están en Inicio. Úsalos solo para lo importante."],
-        ["Alineación y listas", "Alinea a la izquierda, centro, derecha o justificado. Usa viñetas para elementos y numeración para pasos."]
+        ["Fuente y tamaño", "La fuente es la forma de la letra. Usa una sola en todo el documento, en tamaño 11 o 12 para el texto y un poco mayor para el título.", ["Selecciona el texto.", "En Inicio elige fuente y tamaño."]],
+        ["Resaltar lo importante", "Negrita, cursiva y subrayado ayudan a destacar. Si resaltas todo, nada resalta.", ["Selecciona la palabra.", "Ctrl+N pone negrita y Ctrl+K cursiva (Ctrl+B y Ctrl+I en Word en inglés)."]],
+        ["Alineación y listas", "La alineación acomoda el texto entre los márgenes. Las viñetas sirven para elementos sueltos y la numeración para pasos en orden.", ["Centra los títulos.", "Selecciona varias líneas y pulsa Viñetas o Numeración."]]
       ],
       g: [["Fuente", "Diseño de las letras."], ["Viñeta", "Marca de un elemento de lista."], ["Justificar", "Igualar ambos márgenes del texto."]],
       e: ["Lista de requisitos", "Selecciona las líneas y pulsa Viñetas para convertirlas en lista."],
@@ -38,9 +38,9 @@ window.CURSOS.push({
       n: 1, t: "Estilos y diseño de página",
       i: "Los estilos dan orden al documento y permiten cambiarlo todo de una vez.",
       s: [
-        ["Estilos", "Aplica Título 1 y Título 2 en lugar de agrandar letras a mano. Si modificas el estilo, cambian todos."],
-        ["Márgenes y orientación", "En Disposición (o Diseño de página) ajustas márgenes, orientación y tamaño."],
-        ["Saltos", "Ctrl+Enter inicia una página nueva sin llenar de Enter."]
+        ["Estilos", "Un estilo es un formato guardado con nombre. Si usas Título 1 en tus secciones, puedes cambiarlas todas a la vez y Word podrá crear el índice.", ["Coloca el cursor en el título.", "En Inicio elige Título 1.", "Para subtemas usa Título 2."]],
+        ["Márgenes y orientación", "El margen es el espacio en blanco alrededor. La hoja puede ir vertical u horizontal.", ["Ve a Disposición (o Diseño de página).", "Elige Márgenes, Orientación y Tamaño."]],
+        ["Saltos de página", "Para empezar en otra hoja no llenes de Enter, porque el texto se descuadra al editar.", ["Coloca el cursor donde termina la página.", "Pulsa Ctrl+Enter."]]
       ],
       g: [["Estilo", "Conjunto de formatos con nombre."], ["Margen", "Espacio entre el texto y el borde."], ["Salto de página", "Obliga a continuar en otra hoja."]],
       e: ["Informe ordenado", "Marca cada sección con Título 1. El panel de navegación mostrará el índice del documento."],
@@ -53,9 +53,9 @@ window.CURSOS.push({
       n: 1, t: "Tablas e imágenes",
       i: "Las tablas ordenan datos y las imágenes apoyan la explicación.",
       s: [
-        ["Crear tablas", "Insertar > Tabla. La tecla Tab avanza de celda y en la última crea una fila."],
-        ["Diseño de tabla", "Aplica un estilo, repite la fila de encabezado y evita bordes innecesarios."],
-        ["Imágenes", "Insertar > Imágenes. Elige el ajuste de texto y cambia el tamaño desde las esquinas para no deformar."]
+        ["Crear una tabla", "Una tabla ordena datos en filas y columnas. Es mejor que separar con espacios.", ["Usa Insertar > Tabla y marca las casillas.", "Avanza con Tab.", "En la última celda, Tab crea otra fila."]],
+        ["Dar formato a la tabla", "La primera fila nombra cada columna. Un estilo sencillo hace que se lea mejor.", ["Haz clic en la tabla y abre Diseño de tabla.", "Elige un estilo.", "En tablas largas activa Repetir filas de título."]],
+        ["Imágenes", "Una imagen debe ayudar a explicar. Agrándala desde una esquina para que no se deforme.", ["Usa Insertar > Imágenes.", "Elige Ajustar texto para acomodarla.", "Agrega un título con Referencias > Insertar título."]]
       ],
       g: [["Fila de encabezado", "Primera fila que nombra las columnas."], ["Ajuste de texto", "Forma en que el texto rodea la imagen."], ["Título de imagen", "Rótulo numerado debajo o encima."]],
       e: ["Horario", "Una tabla de dos columnas, Día y Actividad, se lee mejor que espacios alineados a mano."],
@@ -68,9 +68,9 @@ window.CURSOS.push({
       n: 2, t: "Documentos largos",
       i: "Índices, encabezados y secciones hacen manejable un documento extenso.",
       s: [
-        ["Tabla de contenido", "Referencias > Tabla de contenido la crea a partir de los estilos de título. Actualízala tras cambios."],
-        ["Encabezado y pie", "Insertar > Número de página. Los saltos de sección permiten numeraciones distintas."],
-        ["Notas y citas", "Referencias permite notas al pie, citas y bibliografía."]
+        ["Tabla de contenido", "Es el índice del documento. Word lo arma con los títulos que tienen estilo, así que no lo escribas a mano.", ["Aplica Título 1 y 2 a tus secciones.", "Usa Referencias > Tabla de contenido.", "Tras cambios, clic derecho > Actualizar campos."]],
+        ["Numeración y secciones", "Para que la portada no lleve número se separa el documento en secciones, cada una con su propia configuración.", ["Al final de la portada usa Disposición > Saltos > Página siguiente.", "En el pie, desactiva Vincular al anterior.", "Inserta el número y haz que inicie en 1."]],
+        ["Citas y bibliografía", "Citar es decir de dónde salió la información. Word guarda las fuentes y arma la lista.", ["Usa Referencias > Insertar cita.", "Elige el estilo, por ejemplo APA.", "Al final inserta Bibliografía."]]
       ],
       g: [["Sección", "Parte con su propio diseño de página."], ["Nota al pie", "Aclaración al final de la página."], ["Referencia cruzada", "Enlace a otra parte del documento."]],
       e: ["Trabajo universitario", "Portada sin número y contenido numerado desde 1 usando un salto de sección."],
@@ -83,9 +83,9 @@ window.CURSOS.push({
       n: 2, t: "Revisión y colaboración",
       i: "Trabajar en equipo requiere ver quién cambió qué.",
       s: [
-        ["Control de cambios", "Revisar > Control de cambios registra cada edición para aceptarla o rechazarla."],
-        ["Comentarios", "Selecciona texto e inserta un comentario sin modificar el documento."],
-        ["Comparar y proteger", "Comparar muestra diferencias entre dos versiones. Restringir edición limita los cambios."]
+        ["Control de cambios", "Deja marcado todo lo que se agrega o borra, para que el autor decida.", ["Activa Revisar > Control de cambios.", "Edita el texto.", "Acepta o rechaza cada cambio."]],
+        ["Comentarios", "Son notas al margen para preguntar o sugerir sin tocar el texto.", ["Selecciona la frase.", "Usa Revisar > Nuevo comentario."]],
+        ["Comparar y proteger", "Comparar muestra qué cambió entre dos archivos. Restringir edición evita cambios no deseados.", ["Usa Revisar > Comparar y elige las dos versiones.", "Usa Restringir edición para limitar."]]
       ],
       g: [["Control de cambios", "Registro visible de ediciones."], ["Comentario", "Nota al margen."], ["Versión", "Estado guardado del documento."]],
       e: ["Revisión de contrato", "Activa el control de cambios antes de enviar el borrador; así verás cada modificación."],
@@ -98,9 +98,9 @@ window.CURSOS.push({
       n: 3, t: "Combinar correspondencia",
       i: "Genera cartas personalizadas para muchas personas desde una sola plantilla.",
       s: [
-        ["Origen de datos", "Prepara en Excel una tabla con una columna por dato: Nombre, Correo, Saldo."],
-        ["Campos", "Correspondencia > Iniciar combinación, selecciona destinatarios e inserta campos como «Nombre»."],
-        ["Finalizar", "Revisa la vista previa y genera documentos, impresiones o correos."]
+        ["Preparar la lista", "La combinación une una carta con una lista de personas. La lista suele hacerse en Excel, con un título por columna.", ["Crea columnas Nombre y Saldo.", "Guarda y cierra el archivo."]],
+        ["Insertar los campos", "Un campo es un espacio que se llena con el dato de cada persona.", ["En Correspondencia pulsa Seleccionar destinatarios.", "Elige tu archivo de Excel.", "Usa Insertar campo combinado donde va cada dato."]],
+        ["Revisar y finalizar", "Mira cómo queda antes de imprimir o enviar.", ["Pulsa Vista previa de resultados.", "Usa Finalizar y combinar."]]
       ],
       g: [["Campo de combinación", "Espacio que se llena con datos."], ["Origen de datos", "Lista de destinatarios."], ["Vista previa", "Muestra el resultado antes de enviar."]],
       e: ["Cartas de cobro", "Una plantilla y una lista de 50 clientes producen 50 cartas con su nombre y saldo."],
@@ -113,9 +113,9 @@ window.CURSOS.push({
       n: 3, t: "Plantillas, formularios y accesibilidad",
       i: "Crea documentos reutilizables y que cualquier persona pueda leer.",
       s: [
-        ["Plantillas", "Guarda como .dotx para abrir siempre una copia nueva."],
-        ["Controles de contenido", "Desde Programador agrega cuadros de texto, fechas y listas desplegables."],
-        ["Accesibilidad", "Usa estilos, texto alternativo en imágenes y el Comprobador de accesibilidad."]
+        ["Plantillas", "Una plantilla es un modelo. Cada vez que la abres se crea una copia y el original queda intacto.", ["Diseña el documento base.", "Guarda como tipo Plantilla de Word (.dotx)."]],
+        ["Formularios", "Los controles de contenido son espacios para llenar: texto, fecha o lista.", ["Activa la ficha Programador.", "Inserta el control donde va cada dato.", "En Propiedades escribe las opciones de la lista."]],
+        ["Accesibilidad", "Un documento accesible lo puede usar también quien no ve bien.", ["Usa estilos de título.", "Agrega texto alternativo a las imágenes.", "Usa Revisar > Comprobar accesibilidad."]]
       ],
       g: [["Plantilla", "Modelo para crear documentos."], ["Control de contenido", "Campo para llenar."], ["Texto alternativo", "Descripción de una imagen."]],
       e: ["Solicitud de permiso", "Un formulario con fecha y lista de motivos se llena sin dañar el diseño."],

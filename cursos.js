@@ -138,15 +138,63 @@
   /* ---------- Vistas ---------- */
   const abierto = (curso, i) => i === 0 || avance(curso.id).ok.includes(i - 1);
 
+  function pestanas(partes, inicial, conPasos) {
+    let actual = inicial || 0;
+    const botones = partes.map(([nombre], k) => el("button", { type: "button", class: "pestana", onclick: () => ver(k) }, nombre));
+    const paneles = partes.map(([, contenido]) => el("div", { class: "panel" }, contenido));
+    const antes = btn("← Anterior", () => ver(actual - 1, true), "btn sec");
+    const sigue = btn("Siguiente →", () => ver(actual + 1, true));
+    const caja = el("div", { class: "pestanas" }, el("div", { class: "barra" }, botones), paneles,
+      conPasos ? el("div", { class: "fila pasos" }, antes, sigue) : null);
+    function ver(k, subir) {
+      actual = k;
+      detener();
+      caja.querySelectorAll(".recorrido button:first-child").forEach((b) => { if (b.textContent === "Pausar") b.textContent = "Reproducir"; });
+      paneles.forEach((p, i) => { p.hidden = i !== k; });
+      botones.forEach((b, i) => b.setAttribute("aria-pressed", String(i === k)));
+      antes.disabled = k === 0;
+      sigue.disabled = k === partes.length - 1;
+      if (subir) caja.scrollIntoView({ behavior: "smooth" });
+    }
+    ver(actual);
+    return caja;
+  }
+
+  const corto = (c) => c.nombre.replace("Microsoft ", "");
+  const siguienteCap = (c) => {
+    const i = c.capitulos.findIndex((_, k) => !avance(c.id).ok.includes(k));
+    return i < 0 ? `#${c.id}/final` : `#${c.id}/${i}`;
+  };
+  const bajar = (id) => () => document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+
+  function portada(curso, segundo) {
+    const hechos = avance(curso.id).ok.length;
+    return el("div", { class: `portada ${curso.id}` },
+      el("div", { class: "letra", "aria-hidden": "true" }, corto(curso)[0]),
+      el("p", { class: "serie" }, "CURSO"),
+      el("h1", {}, corto(curso)),
+      el("p", { class: "sinopsis" }, curso.resumen),
+      el("div", { class: "fila" }, enlace("▶ Reproducir", siguienteCap(curso), "btn"), segundo),
+      el("p", { class: "ficha" }, "Niveles: Básico a Avanzado"),
+      el("p", { class: "ficha" }, `Progreso: ${hechos} de ${curso.capitulos.length} capítulos`));
+  }
+
+  const afiche = (c) => el("a", { class: `afiche ${c.id}`, href: `#${c.id}` },
+    el("span", { class: "inicial", "aria-hidden": "true" }, corto(c)[0]),
+    el("span", { class: "titulo" }, corto(c)),
+    el("progress", { max: c.capitulos.length, value: avance(c.id).ok.length, "aria-label": "Avance" }));
+
   function inicio() {
     return [
-      el("h1", {}, "Cursos de ofimática"),
-      el("p", {}, "Cuatro niveles, de básico a avanzado. Cada capítulo se abre al aprobar el anterior."),
-      el("div", { class: "tarjetas" }, CURSOS.map((c) => el("article", { class: "tarjeta" },
-        el("h2", {}, c.nombre), el("p", {}, c.resumen),
-        el("progress", { max: c.capitulos.length, value: avance(c.id).ok.length }),
-        el("p", {}, `${avance(c.id).ok.length} de ${c.capitulos.length} capítulos aprobados`),
-        enlace("Entrar al curso", `#${c.id}`))))
+      el("h1", {}, "Elige tu curso"),
+      el("div", { class: "lista" }, CURSOS.map((c) => el("a", { class: "fila-curso", href: `#${c.id}` },
+        el("span", { class: "inicial", "aria-hidden": "true" }, corto(c)[0]),
+        el("span", { class: "datos" },
+          el("span", { class: "titulo" }, corto(c)),
+          el("span", {}, c.resumen),
+          el("small", {}, `${avance(c.id).ok.length} de ${c.capitulos.length} capítulos aprobados`),
+          el("progress", { max: c.capitulos.length, value: avance(c.id).ok.length, "aria-label": "Avance" })),
+        el("span", { class: "entrar" }, "▶ Entrar"))))
     ];
   }
 
@@ -154,14 +202,20 @@
     const a = avance(curso.id);
     const listo = a.ok.length === curso.capitulos.length;
     return [
-      enlace("← Todos los cursos", "#", "link"), el("h1", {}, curso.nombre), el("p", {}, curso.resumen),
-      NIVELES.map((nombre, n) => el("section", { class: "nivel" }, el("h2", {}, `Nivel ${nombre}`), el("ol", {},
-        curso.capitulos.map((c, i) => c.n !== n ? null : el("li", { value: i + 1 },
-          abierto(curso, i) ? enlace(c.t, `#${curso.id}/${i}`, "link") : el("span", { class: "cerrado" }, `${c.t} (bloqueado)`),
-          a.ok.includes(i) ? el("em", {}, " Aprobado") : null))))),
-      el("section", { class: "nivel" }, el("h2", {}, "Examen final"),
+      portada(curso, btn("≡ Capítulos", bajar("capitulos"), "btn sec")),
+      el("div", { id: "capitulos" }),
+      pestanas(NIVELES.map((nombre, n) => [nombre, el("div", { class: "carrusel" },
+        curso.capitulos.map((c, i) => {
+          if (c.n !== n) return null;
+          const libre = abierto(curso, i);
+          return el(libre ? "a" : "div", { class: `episodio ${curso.id}${libre ? "" : " cerrado"}`, href: libre ? `#${curso.id}/${i}` : null },
+            el("span", { class: "numero" }, String(i + 1)),
+            el("span", { class: "nombre" }, c.t),
+            el("small", {}, a.ok.includes(i) ? "✓ Aprobado" : libre ? "▶ Ver" : "Bloqueado"));
+        }))]), Math.max(0, curso.capitulos.findIndex((c, i) => !a.ok.includes(i)) >= 0 ? curso.capitulos[curso.capitulos.findIndex((c, i) => !a.ok.includes(i))].n : 0)),
+      el("section", {}, el("h2", {}, "Examen final"),
         el("p", {}, `${curso.final.length} preguntas. Se aprueba con ${MINIMO}%.`),
-        listo ? enlace("Hacer el examen final", `#${curso.id}/final`) : el("p", { class: "cerrado" }, "Se abre al aprobar todos los capítulos."),
+        listo ? enlace("▶ Hacer el examen final", `#${curso.id}/final`) : el("p", { class: "cerrado" }, "Se abre al aprobar todos los capítulos."),
         a.nota != null ? enlace(`Ver certificado (nota ${a.nota}%)`, `#${curso.id}/certificado`, "btn sec") : null)
     ];
   }
@@ -174,20 +228,23 @@
     return [
       enlace(`← ${curso.nombre}`, `#${curso.id}`, "link"),
       el("p", { class: "etiqueta" }, `Nivel ${NIVELES[c.n]} · Capítulo ${i + 1}`), el("h1", {}, c.t),
-      seccion("Introducción", el("p", {}, c.i)),
-      seccion("Temas y subtemas", c.s.map((s) => el("div", {}, el("h3", {}, s[0]), el("p", {}, s[1])))),
-      seccion("Ejemplo", el("h3", {}, c.e[0]), el("p", {}, c.e[1])),
-      seccion("Ejercicio muestra (recorrido animado)", recorrido(c)),
-      seccion("Glosario", el("dl", {}, c.g.map((g) => [el("dt", {}, g[0]), el("dd", {}, g[1])]))),
-      seccion("Ejercicios prácticos", c.p.map(practica)),
-      seccion("Examen del capítulo", el("p", {}, "Necesitas 2 de 3 para avanzar."), examen(c.q, (nota, salida) => {
+      pestanas([
+        ["Inicio", [seccion("Introducción", el("p", {}, c.i)), seccion("Ejemplo", el("h3", {}, c.e[0]), el("p", {}, c.e[1]))]],
+        ["Temas", seccion("Toca cada tema para abrirlo", c.s.map((s, k) => el("details", { open: k === 0 },
+          el("summary", {}, s[0]), el("p", {}, s[1]),
+          el("p", { class: "como" }, "Cómo hacerlo"), el("ol", {}, s[2].map((x) => el("li", {}, x))))))],
+        ["Recorrido", seccion("Ejercicio muestra", recorrido(c))],
+        ["Práctica", seccion("Ejercicios prácticos", c.p.map(practica))],
+        ["Glosario", seccion("Glosario", el("dl", {}, c.g.map((g) => [el("dt", {}, g[0]), el("dd", {}, g[1])])))],
+        ["Examen", seccion("Examen del capítulo", el("p", {}, "Necesitas 2 de 3 para avanzar."), examen(c.q, (nota, salida) => {
         const paso = nota >= 66;
         salida.textContent = paso ? `Aprobado con ${nota}%.` : `Obtuviste ${nota}%. Repasa e inténtalo otra vez.`;
         const a = avance(curso.id);
         if (paso && !a.ok.includes(i)) { a.ok.push(i); guardar(); }
         const sig = i + 1 < curso.capitulos.length ? `#${curso.id}/${i + 1}` : `#${curso.id}/final`;
         despues.replaceChildren(paso ? enlace("Continuar", sig) : btn("Reintentar", pintar));
-      }), despues)
+      }), despues)]
+      ], 0, true)
     ];
   }
 
