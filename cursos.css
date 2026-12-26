@@ -101,3 +101,9 @@ details[open] summary{color:#ff4d55}
 @keyframes entrar{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (max-width:500px){.fila-curso{flex-wrap:wrap;gap:10px}.fila-curso .inicial{width:52px;font-size:3rem}.entrar{width:100%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.fila-curso{position:relative}
+.acciones{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.entrar{text-decoration:none}
+.entrar::after{content:"";position:absolute;inset:0}
+.acciones .btn{position:relative;z-index:1;font-size:.85rem;padding:5px 12px}
+@media (max-width:500px){.acciones{width:100%}.acciones .entrar{width:auto}}

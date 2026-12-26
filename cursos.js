@@ -161,6 +161,12 @@
   }
 
   const corto = (c) => c.nombre.replace("Microsoft ", "");
+  function reiniciar(c) {
+    if (!window.confirm(`¿Reiniciar ${corto(c)}? Se borran los capítulos aprobados, la nota y el certificado.`)) return;
+    delete estado[c.id];
+    guardar();
+    pintar();
+  }
   const siguienteCap = (c) => {
     const i = c.capitulos.findIndex((_, k) => !avance(c.id).ok.includes(k));
     return i < 0 ? `#${c.id}/final` : `#${c.id}/${i}`;
@@ -187,14 +193,16 @@
   function inicio() {
     return [
       el("h1", {}, "Elige tu curso"),
-      el("div", { class: "lista" }, CURSOS.map((c) => el("a", { class: "fila-curso", href: `#${c.id}` },
+      el("div", { class: "lista" }, CURSOS.map((c) => el("div", { class: "fila-curso" },
         el("span", { class: "inicial", "aria-hidden": "true" }, corto(c)[0]),
         el("span", { class: "datos" },
           el("span", { class: "titulo" }, corto(c)),
           el("span", {}, c.resumen),
           el("small", {}, `${avance(c.id).ok.length} de ${c.capitulos.length} capítulos aprobados`),
           el("progress", { max: c.capitulos.length, value: avance(c.id).ok.length, "aria-label": "Avance" })),
-        el("span", { class: "entrar" }, "▶ Entrar"))))
+        el("span", { class: "acciones" },
+          el("a", { class: "entrar", href: `#${c.id}` }, "▶ Entrar"),
+          btn("↺ Reiniciar", () => reiniciar(c), "btn sec")))))
     ];
   }
 
@@ -217,12 +225,7 @@
         el("p", {}, `${curso.final.length} preguntas. Se aprueba con ${MINIMO}%.`),
         listo ? enlace("▶ Hacer el examen final", `#${curso.id}/final`) : el("p", { class: "cerrado" }, "Se abre al aprobar todos los capítulos."),
         a.nota != null ? enlace(`Ver certificado (nota ${a.nota}%)`, `#${curso.id}/certificado`, "btn sec") : null),
-      el("div", { class: "fila" }, btn("↺ Reiniciar curso", () => {
-        if (!window.confirm(`¿Reiniciar ${corto(curso)}? Se borran los capítulos aprobados, la nota y el certificado.`)) return;
-        delete estado[curso.id];
-        guardar();
-        pintar();
-      }, "btn sec"))
+      el("div", { class: "fila" }, btn("↺ Reiniciar curso", () => reiniciar(curso), "btn sec"))
     ];
   }
 
